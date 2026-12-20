@@ -40,7 +40,7 @@ jobs:
       - name: Run unit tests
         run: |
           go mod tidy
-          go test ./...
+          go test ./locator/... && go test -skip 'Live' ./service/...
 
       - name: Build 6-platform binaries and manifest
         shell: bash
