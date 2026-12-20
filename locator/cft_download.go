@@ -313,6 +313,9 @@ func isAbsoluteLinkTarget(linkTarget string) bool {
 	if filepath.IsAbs(linkTarget) || filepath.VolumeName(linkTarget) != "" {
 		return true
 	}
+	if len(linkTarget) >= 2 && ((linkTarget[0] >= 'A' && linkTarget[0] <= 'Z') || (linkTarget[0] >= 'a' && linkTarget[0] <= 'z')) && linkTarget[1] == ':' {
+		return true
+	}
 	return strings.HasPrefix(linkTarget, "/") || strings.HasPrefix(linkTarget, "\\")
 }
 
