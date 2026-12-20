@@ -1,0 +1,25 @@
+{
+  "id": "builtin.browser-sessions",
+  "name": "浏览器会话",
+  "version": "3.1.1",
+  "category": "builtin",
+  "locked": false,
+  "defaultEnabled": true,
+  "routes": [
+    "/vantaloom.plugins.browser.v1.BrowserService/"
+  ],
+  "provides": [
+    "browserSessions",
+    "harness.capability.browser",
+    "agent.turn-context.browser",
+    "storage.usage.browser",
+    "resources.processes.browser"
+  ],
+  "optionalInject": [
+    "acp-host",
+    "conversations",
+    "harness",
+    "downloads.manager",
+    "network.proxy"
+  ]
+}
