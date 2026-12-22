@@ -71,6 +71,7 @@
   left: 0;
   top: 0;
   pointer-events: none;
+  /* style-allow: 光标滑过去要看得清路线，还弹一点点 */
   transition: transform 520ms cubic-bezier(0.22, 1.2, 0.36, 1), opacity var(--motion-duration, 250ms) ease;
 }
 
@@ -80,6 +81,7 @@
   border-radius: 6px;
   border: 1.5px solid var(--color-vivid-violet);
   background: color-mix(in oklch, var(--color-vivid-violet) 10%, transparent);
+  /* style-allow: 跟着光标走 */
   transition: left 520ms cubic-bezier(0.22, 1.2, 0.36, 1), top 520ms cubic-bezier(0.22, 1.2, 0.36, 1),
     width 520ms ease, height 520ms ease, opacity var(--motion-duration, 250ms) ease;
 }
