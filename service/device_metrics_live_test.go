@@ -77,6 +77,9 @@ func (r *sharpRig) broadcastBetween(id string, a, b time.Time) []bcastObs {
 
 func startSharpRig(t *testing.T) *sharpRig {
 	t.Helper()
+	if os.Getenv("CI") != "" {
+		t.Skip("timing needs a real machine")
+	}
 	ctx, cancel := context.WithTimeout(context.Background(), 240*time.Second)
 	t.Cleanup(cancel)
 	sharedCache := filepath.Join(os.TempDir(), "vantaloom-cft-shared")

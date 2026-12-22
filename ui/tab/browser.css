@@ -1,0 +1,114 @@
+/* 浏览器标签的几处动画：agent 接管时视口四周的呼吸边框、点击涟漪、agent 光标的滑动。 */
+
+/* agent 接管着这个网页：视口内侧一圈橙金渐变边框（标签上那圈描边的另一半，同一个 --vtl-agent-gradient，见 tabs.css），
+   里面再一层很淡的暖光。agent 在操作时慢慢呼吸；你临时自己来（data-paused）时停住、淡一些——网页还归 agent，取消接管后才消失。 */
+.vtl-browser-agent-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 15;
+  pointer-events: none;
+  box-shadow: inset 0 0 22px color-mix(in oklch, var(--warning) 26%, transparent);
+  animation: vtl-browser-breathe 2.4s ease-in-out infinite;
+}
+
+.vtl-browser-agent-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 2px;
+  background: var(--vtl-agent-gradient);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+}
+
+.vtl-browser-agent-frame[data-paused] {
+  animation: none;
+  opacity: 0.45;
+}
+
+@keyframes vtl-browser-breathe {
+  0%,
+  100% {
+    opacity: 0.7;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* 点击涟漪：从点击处扩开、淡掉。 */
+.vtl-browser-ripple {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: -18px 0 0 -18px;
+  border-radius: 9999px;
+  border: 2px solid var(--color-vivid-violet);
+  pointer-events: none;
+  animation: vtl-browser-ripple var(--motion-duration-slow, 400ms) ease-out forwards;
+}
+
+@keyframes vtl-browser-ripple {
+  from {
+    transform: scale(0.3);
+    opacity: 0.9;
+  }
+  to {
+    transform: scale(1.4);
+    opacity: 0;
+  }
+}
+
+/* agent 光标：位置变了就滑过去（弹一点点）。 */
+.vtl-browser-agent-cursor {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+  transition: transform 520ms cubic-bezier(0.22, 1.2, 0.36, 1), opacity var(--motion-duration, 250ms) ease;
+}
+
+.vtl-browser-agent-bbox {
+  position: absolute;
+  pointer-events: none;
+  border-radius: 6px;
+  border: 1.5px solid var(--color-vivid-violet);
+  background: color-mix(in oklch, var(--color-vivid-violet) 10%, transparent);
+  transition: left 520ms cubic-bezier(0.22, 1.2, 0.36, 1), top 520ms cubic-bezier(0.22, 1.2, 0.36, 1),
+    width 520ms ease, height 520ms ease, opacity var(--motion-duration, 250ms) ease;
+}
+
+/* 浏览器顶栏右上角「…」菜单最底下的画面传输质量统计（与会话右上角菜单 .vtl-session-stats 同规格：12px / 18px 行高、顶部分隔线）。 */
+.vtl-browser-stats {
+  display: grid;
+  margin: 4px 8px 2px;
+  padding: 6px 2px 2px;
+  border-top: 1px solid var(--border);
+  font-size: 12px;
+  line-height: 18px;
+}
+
+.vtl-browser-stats > div {
+  display: flex;
+  gap: 4px;
+}
+
+.vtl-browser-stats dt {
+  color: var(--muted-foreground);
+}
+
+.vtl-browser-stats dt::after {
+  content: "：";
+}
+
+.vtl-browser-stats dd {
+  margin: 0;
+  color: var(--foreground);
+  font-variant-numeric: tabular-nums;
+}

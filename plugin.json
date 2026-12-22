@@ -1,8 +1,19 @@
 {
   "id": "builtin.browser-sessions",
-  "name": "浏览器会话",
-  "version": "3.1.1",
-  "category": "builtin",
+  "name": "浏览器",
+  "version": "3.2.0",
+  "api": "1.1",
+  "publisher": "Vantaloom",
+  "official": true,
+  "category": "workspace",
+  "summary": "在标签页里开网页，智能体也能操作",
+  "description": "在右侧标签页里打开网页，用的是真实的 Chromium 内核。智能体能看网页、点击和填写，你可以随时收回控制。登录状态默认按会话隔离，也可以选择共享。",
+  "permissions": [
+    "network",
+    "filesystem",
+    "process"
+  ],
+  "hasSettings": true,
   "locked": false,
   "defaultEnabled": true,
   "routes": [
@@ -21,5 +32,9 @@
     "harness",
     "downloads.manager",
     "network.proxy"
-  ]
+  ],
+  "frontend": {
+    "entry": "web/index.mjs",
+    "css": "web/style.css"
+  }
 }

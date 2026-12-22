@@ -1,6 +1,4 @@
-// Binary `vantaloom-plugin-browser` serves `BrowserService` (the workbench's browser tabs) and, on the same pages,
-// the agents' browser tools (`HarnessCapabilityService`, provides `harness.capability.browser`) out-of-process over
-// stdio Yamux.
+// The browser of Vantaloom: the pages of the workbench's browser tabs, and on the same pages the tools of agents.
 package main
 
 import (
