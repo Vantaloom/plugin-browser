@@ -423,7 +423,7 @@ export function BrowserViewport({
         </ContextMenuContent>
       </ContextMenu>
 
-      {/* 打字用的输入框：看不见，跟着网页里的光标走（输入法候选窗就出在那儿）。 */}
+      {/* control-allow: 打字用的输入框，看不见，跟着网页里的光标走（输入法候选窗就出在那儿）。 */}
       <textarea
         ref={typeRef}
         aria-label={_t("viewport.inputAria")}

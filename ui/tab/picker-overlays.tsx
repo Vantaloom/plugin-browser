@@ -2,6 +2,7 @@ import * as React from "react"
 import { CheckIcon, ChevronLeftIcon, ChevronRightIcon } from "lucide-react"
 
 import { Button } from "@vantaloom/ui/components/button"
+import { NumberInput } from "@vantaloom/ui/components/number-input"
 import { cn } from "@vantaloom/ui/lib/utils"
 
 import type { BrowserPopup, BrowserPopupAnswer } from "../sessions/api"
@@ -256,6 +257,7 @@ export function DateTimePickerPopover({
 
   const showCalendar = popup.inputType === "date" || popup.inputType === "datetime-local" || popup.inputType === "week"
   const showTime = popup.inputType === "time" || popup.inputType === "datetime-local"
+  const timeInvalid = [hour, minute, second].some(Number.isNaN)
 
   return (
     <>
@@ -270,7 +272,7 @@ export function DateTimePickerPopover({
             onAnswer({ accept: false })
           } else if (e.key === "Enter") {
             e.preventDefault()
-            commitValue()
+            if (!timeInvalid) commitValue()
           }
         }}
         className="vtl-chip-in absolute z-40 w-64 rounded-xl border border-border bg-popover p-3 shadow-float outline-none"
@@ -373,36 +375,36 @@ export function DateTimePickerPopover({
           <div className={cn("flex items-center gap-1.5", showCalendar && "mt-2.5 border-t border-border pt-2.5")}>
             <span className="text-label text-muted-foreground">{_t("picker.time")}</span>
             <div className="ml-auto flex items-center gap-1">
-              <input
-                type="number"
+              <NumberInput
+                aria-label={_t("picker.hour")}
+                value={hour}
                 min={0}
                 max={23}
-                aria-label={_t("picker.hour")}
-                value={String(hour).padStart(2, "0")}
-                onChange={(e) => setHour(Math.min(23, Math.max(0, Number(e.target.value) || 0)))}
-                className="h-7 w-12 rounded-md border border-border bg-background px-1.5 text-center text-body text-foreground tabular-nums outline-none focus:border-ring"
+                minDigits={2}
+                onValueChange={setHour}
+                className="h-7 w-12 text-center"
               />
               <span className="text-muted-foreground">:</span>
-              <input
-                type="number"
+              <NumberInput
+                aria-label={_t("picker.minute")}
+                value={minute}
                 min={0}
                 max={59}
-                aria-label={_t("picker.minute")}
-                value={String(minute).padStart(2, "0")}
-                onChange={(e) => setMinute(Math.min(59, Math.max(0, Number(e.target.value) || 0)))}
-                className="h-7 w-12 rounded-md border border-border bg-background px-1.5 text-center text-body text-foreground tabular-nums outline-none focus:border-ring"
+                minDigits={2}
+                onValueChange={setMinute}
+                className="h-7 w-12 text-center"
               />
               {withSeconds ? (
                 <>
                   <span className="text-muted-foreground">:</span>
-                  <input
-                    type="number"
+                  <NumberInput
+                    aria-label={_t("picker.second")}
+                    value={second}
                     min={0}
                     max={59}
-                    aria-label={_t("picker.second")}
-                    value={String(second).padStart(2, "0")}
-                    onChange={(e) => setSecond(Math.min(59, Math.max(0, Number(e.target.value) || 0)))}
-                    className="h-7 w-12 rounded-md border border-border bg-background px-1.5 text-center text-body text-foreground tabular-nums outline-none focus:border-ring"
+                    minDigits={2}
+                    onValueChange={setSecond}
+                    className="h-7 w-12 text-center"
                   />
                 </>
               ) : null}
@@ -430,7 +432,12 @@ export function DateTimePickerPopover({
             <Button size="sm" variant="outline" className="h-6 px-2 text-caption" onClick={() => onAnswer({ accept: false })}>
               {_t("action.cancel")}
             </Button>
-            <Button size="sm" className="h-6 px-2.5 text-caption" onClick={() => commitValue()}>
+            <Button
+              size="sm"
+              className="h-6 px-2.5 text-caption"
+              disabled={timeInvalid}
+              onClick={() => commitValue()}
+            >
               {_t("action.ok")}
             </Button>
           </div>
