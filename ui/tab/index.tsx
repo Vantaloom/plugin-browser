@@ -37,8 +37,7 @@ export function apply(ctx: Context): void {
   }
   ctx.tabs.registerKind({
     id: "browser",
-    title: t(NS, "title"),
-    i18nNs: NS,
+    title: () => t(NS, "title"),
     icon: <GlobeIcon />,
     order: 50,
     singleton: false,
@@ -98,9 +97,9 @@ export function apply(ctx: Context): void {
     id: "browser",
     group: "extensions",
     order: 20,
-    label: t(NS, "title"),
+    label: () => t(NS, "title"),
     icon: GlobeIcon,
-    description: t(NS, "page.description"),
+    description: () => t(NS, "page.description"),
     mode: "scroll",
     render: () => <BrowserSettingsPage />,
   })
