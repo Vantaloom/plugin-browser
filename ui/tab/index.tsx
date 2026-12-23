@@ -41,6 +41,8 @@ export function apply(ctx: Context): void {
     icon: <GlobeIcon />,
     order: 50,
     singleton: false,
+    // 换版本后由 browser/page-opened（restore）按还开着的网页重新开。
+    reopensItself: true,
     keywords: t(NS, "keywords"),
     titleOf: (tab) => {
       const page = pageOf(tab)
