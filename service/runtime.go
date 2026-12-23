@@ -169,7 +169,6 @@ func NewHandler(parentCtx context.Context, opts Options) (*Handler, error) {
 					Kind:   browserv1.BrowserEventKind_BROWSER_EVENT_KIND_KERNEL_UPDATED,
 					Kernel: ki,
 				})
-				_, _ = h.ensureBrowserRunning(pCtx)
 				return
 			}
 			h.mu.Unlock()
@@ -581,6 +580,7 @@ func (h *Handler) ensureBrowserRunning(ctx context.Context) (*cdp.Browser, error
 	h.ignoredTargets = ignored
 	h.recentWinOpens = nil
 	h.cancelIdleShutdownLocked()
+	h.scheduleIdleShutdownIfEmptyLocked() // the page it was started for may not come about
 	h.mu.Unlock()
 
 	br.Subscribe(func(ev cdp.Event) { h.handleCDPEvent(br, ev) })
