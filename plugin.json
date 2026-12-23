@@ -8,6 +8,13 @@
   "category": "workspace",
   "summary": "在标签页里开网页，智能体也能操作",
   "description": "在右侧标签页里打开网页，用的是真实的 Chromium 内核。智能体能看网页、点击和填写，你可以随时收回控制。登录状态默认按会话隔离，也可以选择共享。",
+  "translations": {
+    "en": {
+      "name": "Browser",
+      "summary": "Web pages in tabs, which agents can use too",
+      "description": "Opens web pages in tabs on the right with a real Chromium. Agents can read pages, click and fill in forms, and you can take back control at any time. Sign-ins are kept apart per conversation by default and can be shared."
+    }
+  },
   "permissions": [
     "network",
     "filesystem",

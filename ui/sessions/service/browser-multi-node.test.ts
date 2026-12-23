@@ -30,7 +30,7 @@ import type { BrowserRpcClient, LivePageRecord } from "./proto-mappers"
 import { createScopedBrowserSessionsView } from "./scoped-sessions-view"
 import { BrowserStreamEventDispatcher } from "./stream-event-dispatcher"
 
-registerMessages(NS, MESSAGES, "builtin.browser-sessions")
+registerMessages(NS, MESSAGES)
 
 interface MockCallOpts {
   headers?: Record<string, string>

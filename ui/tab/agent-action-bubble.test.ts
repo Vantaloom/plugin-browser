@@ -9,7 +9,7 @@ import { agentActionBubble } from "./agent-action-bubble.ts"
 import { MESSAGES, NS } from "./i18n.ts"
 
 test("气泡：点击 / 输入 / 按键 / 选择带对象，坐标点击只说点击", () => {
-  const unreg = registerMessages(NS, MESSAGES, "test.tab-browser")
+  const unreg = registerMessages(NS, MESSAGES)
   setLocale("zh")
   try {
     const at = { id: "a", x: 1, y: 2 }

@@ -28,7 +28,7 @@ import {
 } from "./proto-mappers"
 
 test("proto-mappers & BUILTIN_SEARCH_ENGINES: preserves 'key' agent action, zero fake '134.0.0.0', and dynamic locale labels", () => {
-  const unreg = registerMessages(NS, MESSAGES, "builtin.browser-sessions")
+  const unreg = registerMessages(NS, MESSAGES)
   try {
     setLocale("zh")
     assert.equal(BUILTIN_SEARCH_ENGINES[0]!.name, "必应")

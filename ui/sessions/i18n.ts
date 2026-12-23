@@ -2,8 +2,6 @@ export const NS = "browser-sessions"
 
 export const MESSAGES = {
   zh: {
-    "plugin.name": "浏览器",
-    "plugin.summary": "在标签页里开网页，智能体也能操作",
     "engine.bing": "必应",
     "engine.baidu": "百度",
     "tab.newTab": "新标签页",
@@ -26,8 +24,6 @@ export const MESSAGES = {
     "error.find": "页内查找失败：{message}",
   },
   en: {
-    "plugin.name": "Browser",
-    "plugin.summary": "Web pages in tabs, which agents can use too",
     "engine.bing": "Bing",
     "engine.baidu": "Baidu",
     "tab.newTab": "New Tab",

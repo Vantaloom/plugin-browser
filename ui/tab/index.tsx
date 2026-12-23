@@ -25,7 +25,7 @@ import { MESSAGES, NS } from "./i18n"
 export const inject = ["ui", "shell", "tabs", "browserSessions", "conversations"]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.browser-sessions"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   ctx.effect(() => () => resetBrowserTabOwners(), "tab-browser.owners")
   const pageOf = (tab: Parameters<typeof pageIdOf>[0]) => {
     const id = pageIdOf(tab)

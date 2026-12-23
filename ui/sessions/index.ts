@@ -13,7 +13,7 @@ export const inject = ["shell", "tabs", "ui", "conversations", "backend", "machi
 export const provides = [BROWSER_SESSIONS_SERVICE]
 
 export function apply(ctx: Context): void {
-  ctx.effect(() => registerMessages(NS, MESSAGES, "builtin.browser-sessions"))
+  ctx.effect(() => registerMessages(NS, MESSAGES))
   new BrowserSessionsServiceImpl(ctx, (_conversationId, subject, body) => {
     ctx.shell.record("browser", `${subject}: ${body}`)
   })
