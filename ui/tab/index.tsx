@@ -37,6 +37,8 @@ export function apply(ctx: Context): void {
   }
   ctx.tabs.registerKind({
     id: "browser",
+    persistParams: ["pageId"],
+    resourceIds: tab => pageIdOf(tab) ? [pageIdOf(tab)!] : [],
     title: () => t(NS, "title"),
     icon: <GlobeIcon />,
     order: 50,
