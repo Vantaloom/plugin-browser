@@ -1,7 +1,7 @@
 {
   "id": "builtin.browser-sessions",
   "name": "浏览器",
-  "version": "3.2.1",
+  "version": "3.2.2",
   "api": "1.2",
   "publisher": "Vantaloom",
   "official": true,
