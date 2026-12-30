@@ -378,7 +378,7 @@ export function BrowserViewport({
             }}
           />
         </ContextMenuTrigger>
-        <ContextMenuContent className={MENU_CONTENT_CLASS}>
+        <ContextMenuContent menuTarget={{ kind: "browser.viewport", id: page.id }} className={MENU_CONTENT_CLASS}>
           {pointInfo.link ? (
             <>
               <ContextMenuItem onSelect={() => actions.openInNewTab(pointInfo.link!)}>

@@ -206,7 +206,7 @@ export function BrowserToolbar({
   }))
 
   const toolbarMenuContent = (
-    <ContextMenuContent className="min-w-44">
+    <ContextMenuContent menuTarget={{ kind: "browser.toolbar", id: page.id }} className="min-w-44">
       <ContextMenuItem disabled={!page.canGoBack} onSelect={() => service.back(page.id)}>
         <ArrowLeftIcon />
         {_t("nav.back")}
