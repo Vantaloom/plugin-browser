@@ -11,6 +11,7 @@ import { Button } from "@vantaloom/ui/components/button"
 import {
   ContextMenu,
   ContextMenuContent,
+  type ContextMenuTarget,
   ContextMenuItem,
   ContextMenuSeparator,
   ContextMenuTrigger,
@@ -70,6 +71,7 @@ function Row({
   selected,
   title,
   contextMenu,
+  menuTarget,
 }: {
   icon: React.ReactNode
   label: React.ReactNode
@@ -79,6 +81,7 @@ function Row({
   selected?: boolean
   title?: string
   contextMenu?: React.ReactNode
+  menuTarget?: ContextMenuTarget
 }) {
   const body = (
     <>
@@ -122,7 +125,7 @@ function Row({
       <Hint label={title} side="top">
         <ContextMenuTrigger asChild>{element}</ContextMenuTrigger>
       </Hint>
-      <ContextMenuContent className="min-w-44">{contextMenu}</ContextMenuContent>
+      <ContextMenuContent menuTarget={menuTarget} className="min-w-44">{contextMenu}</ContextMenuContent>
     </ContextMenu>
   )
 }
@@ -162,6 +165,7 @@ function SearchEngineSection() {
             key={engine.id}
             icon={<SearchIcon />}
             label={engine.name}
+            menuTarget={{ kind: "browser.search-engine", id: engine.id }}
             value={templateLabel(engine.url)}
             selected={engine.id === settings.searchEngine}
             onClick={() => choose(engine)}
@@ -307,6 +311,7 @@ function ShareRow({ share, onRevoke }: { share: BrowserShare; onRevoke: () => vo
     <Row
       icon={<KeyRoundIcon />}
       label={share.site}
+      menuTarget={{ kind: "browser.share", id: share.id }}
       value={title}
       title={_t("settings.sharedToSession", { title })}
       contextMenu={
