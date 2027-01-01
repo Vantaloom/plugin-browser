@@ -11,7 +11,6 @@ import (
 	"vantaloom.dev/proto/gen/vantaloom/resources/v1/resourcesv1connect"
 	"vantaloom.dev/proto/gen/vantaloom/storage/v1/storagev1connect"
 	"vantaloom.dev/sdk/go/plugin"
-	"vantaloom.dev/sdk/go/transport"
 )
 
 func main() {
@@ -26,18 +25,18 @@ func main() {
 		scope.OnDispose(func() {
 			svc.Close()
 		})
-		path, h := browserv1connect.NewBrowserServiceHandler(svc, transport.DefaultHandlerOptions()...)
+		path, h := browserv1connect.NewBrowserServiceHandler(svc, env.HandlerOptions()...)
 		mux.Handle(path, h)
-		capPath, capHandler := harnessv1connect.NewHarnessCapabilityServiceHandler(service.NewAgentTools(svc), transport.DefaultHandlerOptions()...)
+		capPath, capHandler := harnessv1connect.NewHarnessCapabilityServiceHandler(service.NewAgentTools(svc), env.HandlerOptions()...)
 		mux.Handle(capPath, capHandler)
 		// Storage usage (L53): reached through the `storage.usage.browser` capability, not a route.
-		usagePath, usageHandler := storagev1connect.NewStorageUsageProviderServiceHandler(service.NewStorageUsage(env.DataDir), transport.DefaultHandlerOptions()...)
+		usagePath, usageHandler := storagev1connect.NewStorageUsageProviderServiceHandler(service.NewStorageUsage(env.DataDir), env.HandlerOptions()...)
 		mux.Handle(usagePath, usageHandler)
 		// Process ownership (L72): Chromium for the task manager, reached through `resources.processes.browser`.
-		ownerPath, ownerHandler := resourcesv1connect.NewProcessOwnerServiceHandler(service.NewProcessOwner(svc), transport.DefaultHandlerOptions()...)
+		ownerPath, ownerHandler := resourcesv1connect.NewProcessOwnerServiceHandler(service.NewProcessOwner(svc), env.HandlerOptions()...)
 		mux.Handle(ownerPath, ownerHandler)
 		// Lingering browser takeover reminder per user turn (L94): reached through `agent.turn-context.browser`.
-		tcPath, tcHandler := acp_hostv1connect.NewAgentTurnContextServiceHandler(service.NewTurnContext(svc), transport.DefaultHandlerOptions()...)
+		tcPath, tcHandler := acp_hostv1connect.NewAgentTurnContextServiceHandler(service.NewTurnContext(svc), env.HandlerOptions()...)
 		mux.Handle(tcPath, tcHandler)
 		return nil
 	})
